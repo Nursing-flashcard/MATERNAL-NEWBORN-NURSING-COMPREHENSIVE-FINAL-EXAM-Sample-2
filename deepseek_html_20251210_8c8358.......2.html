@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maternal–Newborn Nursing Final Exam Review Flashcards</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #8a2be2 0%, #4169e1 100%);
+            min-height: 100vh;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            height: 95vh;
+            max-height: 95vh;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #8a2be2, #4169e1);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.1"><path d="M30,30 Q50,10 70,30 T90,50 T70,70 T50,90 T30,70 T10,50 T30,30 Z" fill="white"/></svg>');
+        }
+        
+        .header h1 {
+            font-size: clamp(1.3rem, 4vw, 1.8rem);
+            margin-bottom: 8px;
+            position: relative;
+        }
+        
+        .header .subtitle {
+            font-size: clamp(0.8rem, 2.5vw, 1rem);
+            opacity: 0.9;
+            position: relative;
+        }
+        
+        .progress {
+            background: #4b0082;
+            height: 8px;
+            width: 100%;
+            flex-shrink: 0;
+        }
+        
+        .progress-bar {
+            background: linear-gradient(90deg, #8a2be2, #4169e1);
+            height: 100%;
+            width: 0%;
+            transition: width 0.4s ease;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .flashcard {
+            padding: clamp(10px, 3vw, 20px);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: #f8f9fa;
+            overflow-y: auto;
+        }
+        
+        .question-container {
+            display: flex;
+            gap: clamp(10px, 2vw, 15px);
+            align-items: flex-start;
+            margin-bottom: clamp(10px, 2vw, 15px);
+        }
+        
+        .question-icon {
+            background: #8a2be2;
+            color: white;
+            width: clamp(35px, 8vw, 50px);
+            height: clamp(35px, 8vw, 50px);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            font-weight: bold;
+            flex-shrink: 0;
+            box-shadow: 0 4px 8px rgba(138, 43, 226, 0.3);
+        }
+        
+        .question {
+            font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+            line-height: 1.6;
+            color: #2c3e50;
+            flex-grow: 1;
+            font-weight: 500;
+        }
+        
+        .multiple-select-indicator {
+            background: #e74c3c;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-left: 10px;
+            white-space: nowrap;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: clamp(6px, 1.5vw, 10px);
+            margin-bottom: clamp(10px, 2vw, 20px);
+            flex: 1;
+        }
+        
+        .option {
+            padding: clamp(10px, 2vw, 14px) clamp(12px, 2.5vw, 18px);
+            border: 2px solid #e8e6ff;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+            display: flex;
+            align-items: center;
+            gap: clamp(8px, 1.5vw, 10px);
+            font-size: clamp(0.85rem, 2vw, 1rem);
+        }
+        
+        .option:hover {
+            background: #f0f0ff;
+            border-color: #b8b5ff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .option-letter {
+            background: #f0f0ff;
+            color: #2c3e50;
+            width: clamp(24px, 5vw, 28px);
+            height: clamp(24px, 5vw, 28px);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+            font-size: clamp(0.75rem, 1.8vw, 0.9rem);
+        }
+        
+        /* CORRECT - ALWAYS GREEN */
+        .option.correct {
+            background: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+        
+        .option.correct .option-letter {
+            background: #28a745;
+            color: white;
+        }
+        
+        /* INCORRECT - ALWAYS RED */
+        .option.incorrect {
+            background: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+        
+        .option.incorrect .option-letter {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .feedback {
+            padding: clamp(12px, 2.5vw, 16px);
+            border-radius: 12px;
+            margin-bottom: clamp(10px, 2vw, 16px);
+            display: none;
+            align-items: center;
+            gap: clamp(8px, 1.5vw, 12px);
+            font-weight: 500;
+            font-size: clamp(0.85rem, 2vw, 1rem);
+        }
+        
+        .feedback.correct {
+            background: #d4edda;
+            border: 2px solid #28a745;
+            color: #155724;
+            display: flex;
+        }
+        
+        .feedback.incorrect {
+            background: #f8d7da;
+            border: 2px solid #dc3545;
+            color: #721c24;
+            display: flex;
+        }
+        
+        .feedback-icon {
+            font-size: clamp(1.2rem, 3vw, 1.4rem);
+            flex-shrink: 0;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: clamp(12px, 2.5vw, 16px) clamp(16px, 3vw, 24px);
+            background: #f0f0ff;
+            border-top: 1px solid #e8e6ff;
+            flex-shrink: 0;
+        }
+        
+        .counter {
+            font-weight: bold;
+            color: #2c3e50;
+            font-size: clamp(0.85rem, 2vw, 1rem);
+        }
+        
+        .btn {
+            padding: clamp(10px, 2vw, 12px) clamp(15px, 2.5vw, 20px);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: clamp(6px, 1vw, 8px);
+            font-size: clamp(0.8rem, 1.8vw, 0.9rem);
+            white-space: nowrap;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #8a2be2, #4169e1);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(138, 43, 226, 0.3);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #b8b5ff, #8a2be2);
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(184, 181, 255, 0.3);
+        }
+        
+        .rationale {
+            background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+            border: 2px solid #ffd43b;
+            border-radius: 12px;
+            padding: clamp(12px, 2.5vw, 16px);
+            margin-top: clamp(8px, 1.5vw, 12px);
+            display: none;
+        }
+        
+        .rationale.show {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+        
+        .rationale h4 {
+            color: #856404;
+            margin-bottom: clamp(6px, 1.2vw, 10px);
+            display: flex;
+            align-items: center;
+            gap: clamp(6px, 1.2vw, 8px);
+            font-size: clamp(0.9rem, 2.2vw, 1.1rem);
+        }
+        
+        .rationale p {
+            color: #856404;
+            line-height: 1.6;
+            font-size: clamp(0.8rem, 1.8vw, 0.95rem);
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .stats {
+            display: flex;
+            gap: clamp(8px, 1.5vw, 15px);
+            justify-content: center;
+            margin-top: clamp(4px, 1vw, 10px);
+            flex-wrap: wrap;
+        }
+        
+        .stat {
+            background: rgba(255,255,255,0.2);
+            padding: clamp(5px, 1vw, 6px) clamp(8px, 1.8vw, 12px);
+            border-radius: 20px;
+            font-size: clamp(0.7rem, 1.6vw, 0.85rem);
+            white-space: nowrap;
+        }
+        
+        /* Cancel selection button */
+        .cancel-selection {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            margin: 0 auto clamp(10px, 2vw, 15px) auto;
+            display: none;
+        }
+        
+        .cancel-selection:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(231, 76, 60, 0.3);
+        }
+        
+        .cancel-selection.show {
+            display: flex;
+        }
+        
+        /* Study mode controls */
+        .study-controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .study-btn {
+            padding: 8px 16px;
+            border: 2px solid #8a2be2;
+            background: white;
+            color: #8a2be2;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .study-btn.active {
+            background: #8a2be2;
+            color: white;
+        }
+        
+        .study-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(138, 43, 226, 0.2);
+        }
+        
+        /* Multiple select instructions */
+        .multiple-select-instructions {
+            text-align: center;
+            color: #e74c3c;
+            font-weight: 500;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>👶 Maternal–Newborn Nursing Final Exam Review</h1>
+            <div class="subtitle">40 Comprehensive Questions | Covers Antepartum, Intrapartum & Newborn Care</div>
+            <div class="stats">
+                <div class="stat">🎯 40 Questions</div>
+                <div class="stat">📖 Detailed Rationales</div>
+                <div class="stat">📚 Chapters 15-24 Coverage</div>
+                <div class="stat">↩️ Cancel Wrong Answers</div>
+            </div>
+        </div>
+        <div class="progress">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        
+        <div class="flashcard">
+            <div class="study-controls">
+                <button class="study-btn active" id="allQuestionsBtn" onclick="setStudyMode('all')">All Questions</button>
+                <button class="study-btn" id="multipleSelectBtn" onclick="setStudyMode('multiple')">Multiple-Select Only</button>
+                <button class="study-btn" id="singleSelectBtn" onclick="setStudyMode('single')">Single-Select Only</button>
+                <button class="study-btn" id="incorrectBtn" onclick="setStudyMode('incorrect')">Review Incorrect</button>
+            </div>
+            
+            <div class="question-container">
+                <div class="question-icon">?</div>
+                <div class="question" id="question"></div>
+                <div class="multiple-select-indicator" id="multipleSelectIndicator" style="display: none;">Multiple Answers</div>
+            </div>
+            
+            <div class="multiple-select-instructions" id="multipleSelectInstructions" style="display: none;">
+                💡 Select ALL correct answers - This question has multiple correct options
+            </div>
+            
+            <div class="options" id="options"></div>
+            
+            <!-- Cancel Selection Button - Only shows for wrong answers -->
+            <button class="btn cancel-selection" id="cancelBtn" onclick="cancelSelection()">
+                ↩️ Cancel Selection
+            </button>
+            
+            <div class="feedback" id="feedback">
+                <div class="feedback-icon" id="feedbackIcon"></div>
+                <div id="feedbackText"></div>
+            </div>
+            <div class="rationale" id="rationale">
+                <h4>💡 Rationale:</h4>
+                <p id="rationaleText"></p>
+            </div>
+        </div>
+        
+        <div class="navigation">
+            <button class="btn btn-secondary" id="prevBtn" onclick="previousCard()">
+                ⬅️ Previous
+            </button>
+            <div class="counter" id="counter">1/40</div>
+            <button class="btn btn-primary" id="nextBtn" onclick="nextCard()">
+                Next ➡️
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                question: "1. A client at 8 weeks gestation calls the clinic concerned about breast tenderness, fatigue, and morning nausea. What is the nurse's best response?",
+                options: [
+                    "These are concerning symptoms; you should come to the emergency room.",
+                    "These are normal physiologic changes due to increased estrogen and progesterone.",
+                    "Your symptoms suggest a possible thyroid problem that needs testing.",
+                    "You should decrease your activity level and rest more."
+                ],
+                correct: 1,
+                rationale: "Breast tenderness, fatigue, and morning nausea are common normal symptoms in early pregnancy caused by rising levels of estrogen and progesterone. They do not typically indicate an emergency or pathology."
+            },
+            {
+                question: "2. A postpartum client who is breastfeeding tells the nurse she feels strong uterine cramps during feedings. The nurse explains this is due to the release of which hormone?",
+                options: [
+                    "Prolactin",
+                    "Relaxin",
+                    "Human chorionic gonadotropin (hCG)",
+                    "Oxytocin"
+                ],
+                correct: 3,
+                rationale: "Oxytocin is released during breastfeeding, causing uterine contractions (afterpains) which help the uterus return to its pre-pregnant size and reduce postpartum bleeding."
+            },
+            {
+                question: "3. During a first prenatal visit, a client asks about the purpose of the hormone hCG. The nurse's correct response is that it:",
+                options: [
+                    "Stimulates milk production in the breasts.",
+                    "Maintains the corpus luteum and progesterone production until the placenta takes over.",
+                    "Causes uterine contractions to begin labor.",
+                    "Is responsible for maternal breast changes and uterine growth."
+                ],
+                correct: 1,
+                rationale: "Human chorionic gonadotropin (hCG) is produced by the placenta and maintains the corpus luteum, which secretes progesterone to sustain the pregnancy until the placenta takes over progesterone production at about 10-12 weeks."
+            },
+            {
+                question: "4. A client in her first trimester reports sharp, one-sided lower abdominal pain and slight vaginal spotting. The nurse should be most concerned about:",
+                options: [
+                    "Normal round ligament pain.",
+                    "Ectopic pregnancy.",
+                    "Urinary tract infection.",
+                    "Spontaneous abortion (miscarriage)."
+                ],
+                correct: 1,
+                rationale: "Sharp, unilateral lower abdominal pain with spotting in early pregnancy is a classic presentation of ectopic pregnancy, which is a medical emergency. Immediate evaluation is required."
+            },
+            {
+                question: "5. When teaching about early pregnancy, the nurse explains that Hegar's sign (softening of the lower uterine segment) is caused primarily by which hormone?",
+                options: [
+                    "Estrogen",
+                    "Progesterone",
+                    "hCG",
+                    "Relaxin"
+                ],
+                correct: 1,
+                rationale: "Hegar's sign, the softening of the lower uterine segment (isthmus), is primarily due to the effects of progesterone on uterine tissue."
+            },
+            {
+                question: "6. A nurse is reviewing a client's prenatal lab work. Which finding would be most critical to address immediately in early pregnancy?",
+                options: [
+                    "Blood type O positive.",
+                    "Rubella titer indicating non-immunity.",
+                    "Negative urine glucose.",
+                    "Hemoglobin 12.2 g/dL."
+                ],
+                correct: 1,
+                rationale: "Non-immunity to rubella (German measles) is critical because rubella infection during pregnancy can cause severe congenital anomalies. The client should be vaccinated postpartum but cannot receive the live vaccine during pregnancy."
+            },
+            {
+                question: "7. A client asks why she has more vaginal discharge since becoming pregnant. The nurse's response should be based on understanding this is a normal change due to:",
+                options: [
+                    "Increased risk of infection.",
+                    "Elevated estrogen levels causing increased cervical mucus production.",
+                    "A sign of preterm labor.",
+                    "Leaking amniotic fluid."
+                ],
+                correct: 1,
+                rationale: "Increased vaginal discharge (leukorrhea) in pregnancy is normal due to elevated estrogen levels stimulating cervical gland activity. It is typically thin, white, and non-irritating."
+            },
+            {
+                question: "8. Which symptom reported by a pregnant client in the first trimester requires immediate follow-up?",
+                options: [
+                    "Mild nausea in the mornings.",
+                    "Fatigue requiring an afternoon nap.",
+                    "Sudden gush of clear fluid from the vagina.",
+                    "Increased frequency of urination."
+                ],
+                correct: 2,
+                rationale: "A sudden gush of clear fluid could indicate rupture of membranes (ROM), which requires immediate evaluation to rule out preterm premature rupture of membranes (PPROM) and assess for infection risk."
+            },
+            {
+                question: "9. A pregnant client at 30 weeks reports dizziness and nausea when lying on her back. The nurse explains this is due to supine hypotensive syndrome and advises her to:",
+                options: [
+                    "Sleep propped up with several pillows.",
+                    "Rest primarily in the left lateral position.",
+                    "Quickly sit up if she feels dizzy.",
+                    "Increase her salt intake."
+                ],
+                correct: 1,
+                rationale: "Supine hypotensive syndrome occurs when the gravid uterus compresses the inferior vena cava, reducing venous return and cardiac output. The left lateral position relieves pressure and is the recommended position."
+            },
+            {
+                question: "10. The nurse is providing nutrition counseling. Which client statement indicates correct understanding of food safety in pregnancy?",
+                options: [
+                    "I can eat soft cheeses like brie if they are pasteurized.",
+                    "I should avoid all seafood to prevent mercury exposure.",
+                    "It's safe to eat deli meat if I heat it until steaming hot.",
+                    "Raw cookie dough is safe if it doesn't contain eggs."
+                ],
+                correct: 2,
+                rationale: "Deli meats may contain Listeria, which can cause serious fetal infection. Heating until steaming hot kills Listeria. Pasteurized soft cheeses are safe. Some low-mercury seafood is recommended. Raw cookie dough may contain raw flour (risk of E. coli) even without eggs."
+            },
+            {
+                question: "11. A pregnant client's blood work reveals a hemoglobin of 10.8 g/dL. The nurse anticipates instructions for:",
+                options: [
+                    "Immediate blood transfusion.",
+                    "Iron supplementation and dietary counseling.",
+                    "Bed rest to prevent fatigue.",
+                    "Folic acid supplementation only."
+                ],
+                correct: 1,
+                rationale: "A hemoglobin of 10.8 g/dL indicates physiological anemia of pregnancy but is borderline low. Iron supplementation and dietary counseling (iron-rich foods, vitamin C to enhance absorption) are appropriate interventions."
+            },
+            {
+                question: "12. During a prenatal class, the nurse explains that the increase in maternal blood volume peaks during which trimester and serves what primary purpose?",
+                options: [
+                    "First trimester; to prepare for blood loss during delivery.",
+                    "Second trimester; to meet the metabolic demands of the fetus and placenta.",
+                    "Third trimester; to protect the mother from hemorrhage.",
+                    "It increases steadily and peaks immediately after delivery."
+                ],
+                correct: 1,
+                rationale: "Maternal blood volume increases by about 40-50%, peaking in the second trimester. This helps meet the increased metabolic demands of the fetus and placenta and protects against blood loss at delivery."
+            },
+            {
+                question: "13. A nurse observes a new mother holding her infant in an en face position and commenting on who the baby resembles. The nurse documents this as a positive sign of:",
+                options: [
+                    "Maternal role transition - 'taking-in' phase.",
+                    "Parent-infant attachment/bonding.",
+                    "Postpartum blues.",
+                    "Engrossment (typically observed in fathers/partners)."
+                ],
+                correct: 1,
+                rationale: "En face position (face-to-face orientation), eye contact, and commenting on family resemblance are early positive signs of parent-infant attachment and bonding."
+            },
+            {
+                question: "14. Which finding during a prenatal assessment represents the greatest risk factor for developing preeclampsia?",
+                options: [
+                    "Primigravida status.",
+                    "History of chronic hypertension.",
+                    "Maternal age of 22.",
+                    "Carrying a female fetus."
+                ],
+                correct: 1,
+                rationale: "Chronic hypertension is a major risk factor for developing superimposed preeclampsia, which has more severe complications. While primigravida is a risk factor, pre-existing hypertension carries greater risk."
+            },
+            {
+                question: "15. A nurse is assessing for risk factors for preterm labor. Which factor in the client's history is most significant?",
+                options: [
+                    "History of one prior uncomplicated term birth.",
+                    "Current urinary tract infection (UTI).",
+                    "Employment as a teacher.",
+                    "Maternal age of 28."
+                ],
+                correct: 1,
+                rationale: "Urinary tract infections (UTIs) are a significant and modifiable risk factor for preterm labor due to the release of prostaglandins and potential ascending infection."
+            },
+            {
+                question: "16. To promote venous return and reduce edema in late pregnancy, the nurse should instruct the client to:",
+                options: [
+                    "Limit fluid intake in the evenings.",
+                    "Wear restrictive knee-high stockings.",
+                    "Elevate her legs above heart level when resting.",
+                    "Avoid walking for long periods."
+                ],
+                correct: 2,
+                rationale: "Elevating legs above heart level uses gravity to promote venous return and reduce dependent edema. Knee-high stockings can be restrictive; thigh-high or waist-high support stockings are better. Walking promotes circulation; prolonged standing/sitting should be avoided."
+            },
+            {
+                question: "17. The nurse is caring for a client in active labor. The primary physiological change occurring during the first stage is:",
+                options: [
+                    "Descent of the fetal presenting part.",
+                    "Cervical effacement and dilation.",
+                    "Expulsion of the fetus.",
+                    "Delivery of the placenta."
+                ],
+                correct: 1,
+                rationale: "The first stage of labor, from onset to full cervical dilation (10 cm), is characterized by cervical effacement and dilation due to uterine contractions."
+            },
+            {
+                question: "18. When assessing uterine contractions, the nurse notes they occur every 2-3 minutes, last 60 seconds, and have firm intensity. The uterine fundus can be indented with finger pressure between contractions. How should the nurse document the resting tone?",
+                options: [
+                    "Hypertonic",
+                    "Hypotonic",
+                    "Normal (soft)",
+                    "Tetanic"
+                ],
+                correct: 2,
+                rationale: "A uterus that can be indented (is soft) between contractions indicates normal resting tone. Hypertonic or tetanic contractions have elevated resting tone. Hypotonic contractions are weak with normal resting tone."
+            },
+            {
+                question: "19. A reassuring fetal heart rate (FHR) pattern is characterized by:",
+                options: [
+                    "A baseline of 180 bpm with minimal variability.",
+                    "A baseline of 110 bpm with moderate variability and accelerations.",
+                    "Recurrent late decelerations with good variability.",
+                    "Absent variability with no decelerations."
+                ],
+                correct: 1,
+                rationale: "Reassuring FHR characteristics include: baseline 110-160 bpm, moderate variability (6-25 bpm fluctuations), and presence of accelerations (usually with fetal movement)."
+            },
+            {
+                question: "20. A client is experiencing intense back labor. The nurse suggests a hands-and-knees position primarily to:",
+                options: [
+                    "Speed up the cervical dilation.",
+                    "Promote fetal descent.",
+                    "Reduce back pain by shifting fetal position.",
+                    "Help the client relax between contractions."
+                ],
+                correct: 2,
+                rationale: "Back labor often occurs with a posterior fetal position (occiput posterior). The hands-and-knees position uses gravity to encourage the fetus to rotate to an anterior position, relieving pressure on the maternal sacrum."
+            },
+            {
+                question: "21. During the second stage of labor, the nurse encourages the client to push effectively by instructing her to:",
+                options: [
+                    "Hold her breath and bear down for as long as possible with each contraction.",
+                    "Take a cleansing breath, then push while exhaling during the peak of a contraction.",
+                    "Push only when she feels extreme pressure.",
+                    "Avoid pushing until the provider arrives."
+                ],
+                correct: 1,
+                rationale: "Effective pushing involves using the contraction's peak. Pushing with an open glottis (exhaling or making sounds) is recommended over prolonged breath-holding (Valsalva maneuver), which can reduce placental blood flow."
+            },
+            {
+                question: "22. A laboring client's membranes rupture spontaneously. The nurse's immediate action is to:",
+                options: [
+                    "Prepare for imminent delivery.",
+                    "Assess the fetal heart rate.",
+                    "Check the cervical dilation.",
+                    "Change the client's linen."
+                ],
+                correct: 1,
+                rationale: "Immediately after rupture of membranes (ROM), the nurse must assess the fetal heart rate for variable decelerations or bradycardia, which could indicate cord compression or prolapse."
+            },
+            {
+                question: "23. The nurse is preparing a client for an epidural. Which assessment is most critical prior to administration?",
+                options: [
+                    "Checking for allergies to local anesthetic.",
+                    "Ensuring the client has an empty bladder.",
+                    "Establishing a normal maternal blood pressure.",
+                    "Confirming the client's pain level is 10/10."
+                ],
+                correct: 2,
+                rationale: "A normal blood pressure is critical before epidural administration because a common side effect is hypotension, which can reduce placental perfusion. Pre-hydration with IV fluids is standard to mitigate this risk."
+            },
+            {
+                question: "24. A client is receiving oxytocin (Pitocin) for labor induction. The nurse should discontinue the infusion and notify the provider for which finding?",
+                options: [
+                    "Contractions every 3 minutes, lasting 50 seconds.",
+                    "Uterine contractions occurring every 90 seconds with less than 60-second rest period.",
+                    "FHR baseline of 140 with moderate variability.",
+                    "The client reports feeling rectal pressure."
+                ],
+                correct: 1,
+                rationale: "Contractions too frequent (more than 5 in 10 minutes) or with inadequate resting tone (<60 seconds rest) indicate uterine hyperstimulation, which can compromise fetal oxygenation. The oxytocin must be stopped."
+            },
+            {
+                question: "25. A client at 34 weeks gestation has BP 150/100, 3+ proteinuria, and reports a severe headache. The nurse's priority action is to:",
+                options: [
+                    "Administer prescribed oral antihypertensive medication.",
+                    "Place the client in a dark, quiet room and reassess in 1 hour.",
+                    "Notify the healthcare provider immediately and prepare for possible magnesium sulfate administration.",
+                    "Start an IV line for fluid administration."
+                ],
+                correct: 2,
+                rationale: "This client has signs of severe preeclampsia (hypertension, significant proteinuria, CNS symptom - headache). Seizure (eclampsia) is imminent. Immediate notification, quiet environment, and preparation for magnesium sulfate (anticonvulsant) are priorities."
+            },
+            {
+                question: "26. A client with preeclampsia is receiving a magnesium sulfate infusion. The nurse recognizes magnesium toxicity is occurring when assessing:",
+                options: [
+                    "Deep tendon reflexes of 2+.",
+                    "Urinary output of 40 mL/hr.",
+                    "Respiratory rate of 10 breaths per minute.",
+                    "Complaint of feeling warm."
+                ],
+                correct: 2,
+                rationale: "Respiratory depression (<12 breaths/min) is a sign of magnesium toxicity, as magnesium is a CNS depressant. Other signs include loss of deep tendon reflexes (0), oliguria (<30 mL/hr), and cardiac arrest. Urine output of 40 mL/hr is adequate."
+            },
+            {
+                question: "27. A postpartum woman's lochia soaks a perineal pad in less than 1 hour. Her uterus is soft and displaced to the right. The nurse's first action is to:",
+                options: [
+                    "Administer the standing order for methergine.",
+                    "Assist the client to the bathroom to void.",
+                    "Vigorously massage the uterine fundus.",
+                    "Obtain stat hemoglobin and hematocrit levels."
+                ],
+                correct: 1,
+                rationale: "A boggy (soft) uterus displaced to the right is classic for a full bladder pushing the uterus aside and preventing contraction. The first action is to assist the client to void, which often allows the uterus to contract and reduce bleeding."
+            },
+            {
+                question: "28. A woman with preterm premature rupture of membranes (PPROM) at 31 weeks is admitted. The nurse's care plan should prioritize interventions to prevent:",
+                options: [
+                    "Postpartum hemorrhage.",
+                    "Cord prolapse.",
+                    "Maternal infection (chorioamnionitis).",
+                    "Preeclampsia."
+                ],
+                correct: 2,
+                rationale: "With ruptured membranes, the protective barrier is lost, placing the client at high risk for ascending infection (chorioamnionitis). Monitoring for signs of infection (fever, maternal/fetal tachycardia, uterine tenderness, foul amniotic fluid) is a priority."
+            },
+            {
+                question: "29. The clinical manifestations of placenta previa vs. placental abruption are classically distinguished by:",
+                options: [
+                    "Prevía: painful, dark bleeding; Abruption: painless, bright red bleeding.",
+                    "Prevía: painless, bright red bleeding; Abruption: painful, dark bleeding with a tender, rigid uterus.",
+                    "Both present with painful, concealed bleeding.",
+                    "Both present with painless, visible bleeding."
+                ],
+                correct: 1,
+                rationale: "Placenta previa: painless, bright red vaginal bleeding (the placenta covers the cervix). Placental abruption: painful (often severe), dark vaginal or concealed bleeding with a tense, tender uterus (the placenta separates prematurely)."
+            },
+            {
+                question: "30. A nurse suspects amniotic fluid embolism in a postpartum client. The most indicative symptom is:",
+                options: [
+                    "Gradual onset of hypertension and edema.",
+                    "Sudden onset of respiratory distress, hypotension, and cyanosis.",
+                    "Severe lower abdominal cramping and heavy bleeding.",
+                    "High fever with foul-smelling lochia."
+                ],
+                correct: 1,
+                rationale: "Amniotic fluid embolism is a rare, catastrophic event characterized by the sudden triad of respiratory distress, circulatory collapse (hypotension), and coagulopathy, often occurring during or immediately after labor."
+            },
+            {
+                question: "31. Following a cesarean birth, a client is at increased risk for which postpartum complication?",
+                options: [
+                    "Postpartum blues",
+                    "Urinary retention",
+                    "Venous thromboembolism (VTE)",
+                    "Mastitis"
+                ],
+                correct: 2,
+                rationale: "Cesarean birth is a major risk factor for venous thromboembolism (VTE) due to surgical trauma, immobility, and hypercoagulable state of pregnancy. Early ambulation, sequential compression devices, and sometimes anticoagulants are used for prevention."
+            },
+            {
+                question: "32. A client diagnosed with gestational trophoblastic disease (hydatidiform mole) is being discharged. The most important instruction for follow-up care is:",
+                options: [
+                    "You must use an intrauterine device (IUD) for contraception.",
+                    "You will need to have serial hCG levels monitored and avoid pregnancy for one year.",
+                    "You can try to conceive again after your next normal period.",
+                    "There is no need for follow-up; the condition is benign."
+                ],
+                correct: 1,
+                rationale: "Follow-up for hydatidiform mole involves weekly serum hCG levels until normal for 3 weeks, then monthly for 6-12 months. Pregnancy is avoided for 1 year because rising hCG from a new pregnancy would interfere with monitoring for potential choriocarcinoma."
+            },
+            {
+                question: "33. Immediately after a vaginal birth, the nurse places the newborn skin-to-skin on the mother's chest and covers them with a warm blanket. This action BEST prevents heat loss through:",
+                options: [
+                    "Conduction.",
+                    "Convection.",
+                    "Radiation.",
+                    "Evaporation."
+                ],
+                correct: 3,
+                rationale: "Evaporation is heat loss when amniotic fluid on the newborn's skin turns to vapor. Skin-to-skin contact with the mother and drying the newborn immediately after birth are key interventions to minimize evaporative heat loss."
+            },
+            {
+                question: "34. A newborn is experiencing cold stress. The nurse would expect to observe:",
+                options: [
+                    "Increased respiratory rate and hypoglycemia.",
+                    "Bradycardia and lethargy.",
+                    "Hyperglycemia and jitteriness.",
+                    "Warm, flushed skin."
+                ],
+                correct: 0,
+                rationale: "Cold stress triggers nonshivering thermogenesis, which increases metabolic rate and oxygen consumption, leading to increased respiratory rate and utilization of glucose stores, resulting in hypoglycemia. Bradycardia and lethargy occur with severe/prolonged cold stress."
+            },
+            {
+                question: "35. The nurse assesses a newborn's respirations as irregular, ranging from 40 to 60 breaths/min, with short periods of apnea (<15 sec). The nurse should:",
+                options: [
+                    "Administer oxygen via nasal cannula.",
+                    "Stimulate the newborn to cry.",
+                    "Document this as a normal finding.",
+                    "Notify the provider of respiratory distress."
+                ],
+                correct: 2,
+                rationale: "Newborns are obligatory nose-breathers with irregular respiratory patterns (periodic breathing). A rate of 30-60 breaths/min with brief pauses (<15 seconds) is normal. Apnea >20 seconds or with cyanosis/bradycardia is abnormal."
+            },
+            {
+                question: "36. The nurse administers vitamin K intramuscularly to a newborn to:",
+                options: [
+                    "Prevent ophthalmia neonatorum.",
+                    "Enhance bilirubin conjugation.",
+                    "Promote blood clotting (synthesis of clotting factors).",
+                    "Provide immunity against hepatitis B."
+                ],
+                correct: 2,
+                rationale: "Newborns have sterile guts at birth and lack vitamin K-producing bacteria, leading to a transient deficiency in vitamin K-dependent clotting factors (II, VII, IX, X). Vitamin K prophylaxis prevents hemorrhagic disease of the newborn."
+            },
+            {
+                question: "37. When assessing a newborn's hips for developmental dysplasia, the nurse performs the Ortolani maneuver to detect:",
+                options: [
+                    "Unequal gluteal folds.",
+                    "A 'clunk' or sensation of the femoral head re-entering the acetabulum.",
+                    "Limited hip abduction.",
+                    "Leg length discrepancy."
+                ],
+                correct: 1,
+                rationale: "The Ortolani maneuver assesses for developmental dysplasia of the hip (DDH) in infants. A positive Ortolani is a palpable 'clunk' as the dislocated femoral head reduces back into the acetabulum when the hips are abducted."
+            },
+            {
+                question: "38. A newborn's first stool, passed within 24 hours, is greenish-black and sticky. The nurse documents this as:",
+                options: [
+                    "Transitional stool.",
+                    "Meconium stool.",
+                    "Breastfed milk stool.",
+                    "An abnormal finding requiring investigation."
+                ],
+                correct: 1,
+                rationale: "Meconium is the first stool, composed of amniotic fluid, mucus, bile, and intestinal epithelial cells. It is greenish-black, sticky, and odorless. Passage within 24-48 hours indicates patency of the GI tract."
+            },
+            {
+                question: "39. The nurse is observing a newborn's behavior. During the first period of reactivity (first 30-60 minutes after birth), the nurse expects the newborn to be:",
+                options: [
+                    "Sleepy and difficult to arouse.",
+                    "Alert, with eyes open, and ready to feed.",
+                    "Crying vigorously with rapid color changes.",
+                    "In a deep sleep."
+                ],
+                correct: 1,
+                rationale: "The first period of reactivity occurs right after birth. The newborn is alert, eyes open, and may show strong sucking reflex—an ideal time for initial breastfeeding and bonding."
+            },
+            {
+                question: "40. A mother planning to bottle-feed asks how much formula her newborn needs per feeding. The nurse's correct response is:",
+                options: [
+                    "Newborns need 6-8 ounces every 4 hours.",
+                    "Start with 1-2 ounces per feeding; watch for hunger cues.",
+                    "Supplement every feeding with water.",
+                    "They only need formula every 6 hours at this age."
+                ],
+                correct: 1,
+                rationale: "Newborn stomach capacity is small (about 5-7 mL at birth, increasing to 1-2 oz by week 1). Feedings should start with 1-2 oz every 2-3 hours, guided by infant hunger cues (rooting, sucking on hands). Water supplementation is not recommended."
+            }
+        ];
+
+        let currentQuestion = 0;
+        let selectedOption = null;
+        let score = 0;
+        let answers = Array(questions.length).fill(null);
+        let incorrectQuestions = [];
+        let studyMode = 'all';
+        let filteredQuestions = [...questions];
+
+        function setStudyMode(mode) {
+            studyMode = mode;
+            
+            document.querySelectorAll('.study-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById(mode + 'Btn').classList.add('active');
+            
+            switch(mode) {
+                case 'all':
+                    filteredQuestions = [...questions];
+                    break;
+                case 'multiple':
+                    filteredQuestions = questions.filter(q => Array.isArray(q.correct) && q.correct.length > 1);
+                    break;
+                case 'single':
+                    filteredQuestions = questions.filter(q => !Array.isArray(q.correct) || q.correct.length === 1);
+                    break;
+                case 'incorrect':
+                    filteredQuestions = questions.filter((_, index) => incorrectQuestions.includes(index));
+                    if (filteredQuestions.length === 0) {
+                        alert('No incorrect questions to review yet!');
+                        filteredQuestions = [...questions];
+                    }
+                    break;
+            }
+            
+            currentQuestion = 0;
+            loadQuestion();
+        }
+
+        function isMultipleSelectQuestion(question) {
+            return Array.isArray(question.correct) && question.correct.length > 1;
+        }
+
+        function loadQuestion() {
+            if (filteredQuestions.length === 0) {
+                document.getElementById('question').textContent = "No questions available for the selected study mode.";
+                document.getElementById('options').innerHTML = '';
+                document.getElementById('counter').textContent = `0/0`;
+                return;
+            }
+
+            const question = filteredQuestions[currentQuestion];
+            const originalIndex = questions.indexOf(question);
+            
+            document.getElementById('question').textContent = question.question;
+            document.getElementById('counter').textContent = `${currentQuestion + 1}/${filteredQuestions.length}`;
+            
+            const progress = ((currentQuestion + 1) / filteredQuestions.length) * 100;
+            document.getElementById('progressBar').style.width = `${progress}%`;
+            
+            const isMultiple = isMultipleSelectQuestion(question);
+            document.getElementById('multipleSelectIndicator').style.display = isMultiple ? 'block' : 'none';
+            document.getElementById('multipleSelectInstructions').style.display = isMultiple ? 'block' : 'none';
+            
+            const optionsContainer = document.getElementById('options');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'option';
+                optionElement.innerHTML = `
+                    <div class="option-letter">${String.fromCharCode(65 + index)}</div>
+                    <div class="option-text">${option}</div>
+                `;
+                optionElement.onclick = () => selectOption(index);
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            document.getElementById('feedback').className = 'feedback';
+            document.getElementById('feedback').style.display = 'none';
+            document.getElementById('rationale').className = 'rationale';
+            
+            document.getElementById('prevBtn').disabled = currentQuestion === 0;
+            document.getElementById('nextBtn').textContent = currentQuestion === filteredQuestions.length - 1 ? 'Finish ➡️' : 'Next ➡️';
+            
+            const storedAnswer = answers[originalIndex];
+            document.getElementById('nextBtn').disabled = storedAnswer === null || storedAnswer === undefined;
+            
+            document.getElementById('cancelBtn').classList.remove('show');
+            
+            if (storedAnswer !== null && storedAnswer !== undefined) {
+                if (Array.isArray(storedAnswer)) {
+                    storedAnswer.forEach(index => {
+                        selectOption(index, true);
+                    });
+                } else {
+                    selectOption(storedAnswer, true);
+                }
+            }
+        }
+
+        function selectOption(index, fromMemory = false) {
+            const question = filteredQuestions[currentQuestion];
+            const originalIndex = questions.indexOf(question);
+            
+            if (isMultipleSelectQuestion(question)) {
+                if (!fromMemory) {
+                    if (!answers[originalIndex]) {
+                        answers[originalIndex] = [];
+                    }
+                    
+                    const optionIndex = answers[originalIndex].indexOf(index);
+                    if (optionIndex === -1) {
+                        answers[originalIndex].push(index);
+                    } else {
+                        answers[originalIndex].splice(optionIndex, 1);
+                    }
+                }
+                
+                highlightSelectedOptions();
+                showFeedbackForMultiple();
+                
+                document.getElementById('nextBtn').disabled = !answers[originalIndex] || answers[originalIndex].length === 0;
+                return;
+            }
+            
+            if (selectedOption !== null && !fromMemory) return;
+            
+            if (!fromMemory) {
+                selectedOption = index;
+                answers[originalIndex] = index;
+            }
+            
+            highlightSelectedOption(index);
+            showFeedback(index);
+            
+            document.getElementById('nextBtn').disabled = false;
+        }
+
+        function highlightSelectedOption(index) {
+            const options = document.querySelectorAll('.option');
+            const question = filteredQuestions[currentQuestion];
+            const originalIndex = questions.indexOf(question);
+            
+            options.forEach((option, i) => {
+                option.classList.remove('correct', 'incorrect');
+                
+                if (i === index) {
+                    if (i === question.correct) {
+                        option.classList.add('correct');
+                        if (!answers[originalIndex]) score++;
+                        document.getElementById('cancelBtn').classList.remove('show');
+                        
+                        const incorrectIndex = incorrectQuestions.indexOf(originalIndex);
+                        if (incorrectIndex > -1) {
+                            incorrectQuestions.splice(incorrectIndex, 1);
+                        }
+                    } else {
+                        option.classList.add('incorrect');
+                        options[question.correct].classList.add('correct');
+                        document.getElementById('cancelBtn').classList.add('show');
+                        
+                        if (!incorrectQuestions.includes(originalIndex)) {
+                            incorrectQuestions.push(originalIndex);
+                        }
+                    }
+                }
+            });
+        }
+
+        function highlightSelectedOptions() {
+            const options = document.querySelectorAll('.option');
+            const question = filteredQuestions[currentQuestion];
+            const originalIndex = questions.indexOf(question);
+            const selectedIndices = answers[originalIndex] || [];
+            
+            question.correct.forEach(correctIndex => {
+                options[correctIndex].classList.add('correct');
+            });
+            
+            options.forEach((option, i) => {
+                if (selectedIndices.includes(i)) {
+                    if (!question.correct.includes(i)) {
+                        option.classList.add('incorrect');
+                    }
+                }
+            });
+            
+            const allCorrectSelected = question.correct.every(c => selectedIndices.includes(c));
+            const noIncorrectSelected = selectedIndices.every(s => question.correct.includes(s));
+            
+            if (allCorrectSelected && noIncorrectSelected) {
+                if (!answers[originalIndex]) score++;
+                const incorrectIndex = incorrectQuestions.indexOf(originalIndex);
+                if (incorrectIndex > -1) {
+                    incorrectQuestions.splice(incorrectIndex, 1);
+                }
+            } else {
+                if (!incorrectQuestions.includes(originalIndex)) {
+                    incorrectQuestions.push(originalIndex);
+                }
+            }
+        }
+
+        function cancelSelection() {
+            const question = filteredQuestions[currentQuestion];
+            const originalIndex = questions.indexOf(question);
+            
+            selectedOption = null;
+            answers[originalIndex] = null;
+            
+            const options = document.querySelectorAll('.option');
+            options.forEach(option => {
+                option.classList.remove('correct', 'incorrect');
+            });
+            
+            document.getElementById('feedback').style.display = 'none';
+            document.getElementById('rationale').classList.remove('show');
+            document.getElementById('cancelBtn').classList.remove('show');
+            document.getElementById('nextBtn').disabled = true;
+        }
+
+        function showFeedback(index) {
+            const question = filteredQuestions[currentQuestion];
+            const feedback = document.getElementById('feedback');
+            const feedbackIcon = document.getElementById('feedbackIcon');
+            const feedbackText = document.getElementById('feedbackText');
+            const rationale = document.getElementById('rationale');
+            const rationaleText = document.getElementById('rationaleText');
+            
+            if (index === question.correct) {
+                feedback.className = 'feedback correct';
+                feedbackIcon.textContent = '✅';
+                feedbackText.textContent = 'Correct! Well done.';
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedbackIcon.textContent = '❌';
+                feedbackText.textContent = `Incorrect. The right answer is: ${String.fromCharCode(65 + question.correct)}`;
+            }
+            
+            feedback.style.display = 'flex';
+            rationaleText.textContent = question.rationale;
+            rationale.classList.add('show');
+        }
+
+        function showFeedbackForMultiple() {
+            const question = filteredQuestions[currentQuestion];
+            const originalIndex = questions.indexOf(question);
+            const feedback = document.getElementById('feedback');
+            const feedbackIcon = document.getElementById('feedbackIcon');
+            const feedbackText = document.getElementById('feedbackText');
+            const rationale = document.getElementById('rationale');
+            const rationaleText = document.getElementById('rationaleText');
+            
+            const selectedIndices = answers[originalIndex] || [];
+            const allCorrectSelected = question.correct.every(c => selectedIndices.includes(c));
+            const noIncorrectSelected = selectedIndices.every(s => question.correct.includes(s));
+            
+            if (allCorrectSelected && noIncorrectSelected) {
+                feedback.className = 'feedback correct';
+                feedbackIcon.textContent = '✅';
+                feedbackText.textContent = 'Correct! All right answers selected.';
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedbackIcon.textContent = '❌';
+                const correctLetters = question.correct.map(c => String.fromCharCode(65 + c)).join(', ');
+                feedbackText.textContent = `Incorrect. The right answers are: ${correctLetters}`;
+            }
+            
+            feedback.style.display = 'flex';
+            rationaleText.textContent = question.rationale;
+            rationale.classList.add('show');
+        }
+
+        function nextCard() {
+            if (currentQuestion < filteredQuestions.length - 1) {
+                currentQuestion++;
+                selectedOption = null;
+                loadQuestion();
+            } else {
+                const correctCount = questions.reduce((count, question, index) => {
+                    if (answers[index] === null || answers[index] === undefined) return count;
+                    
+                    if (Array.isArray(question.correct)) {
+                        const selected = answers[index] || [];
+                        const allCorrect = question.correct.every(c => selected.includes(c));
+                        const noIncorrect = selected.every(s => question.correct.includes(s));
+                        return allCorrect && noIncorrect ? count + 1 : count;
+                    } else {
+                        return answers[index] === question.correct ? count + 1 : count;
+                    }
+                }, 0);
+                
+                alert(`Quiz completed! Your score: ${correctCount}/${questions.length}\nIncorrect questions: ${incorrectQuestions.length}`);
+                
+                if (studyMode === 'incorrect' && incorrectQuestions.length > 0) {
+                    filteredQuestions = questions.filter((_, index) => incorrectQuestions.includes(index));
+                    currentQuestion = 0;
+                    loadQuestion();
+                } else {
+                    currentQuestion = 0;
+                    selectedOption = null;
+                    score = 0;
+                    answers = Array(questions.length).fill(null);
+                    filteredQuestions = [...questions];
+                    setStudyMode('all');
+                }
+            }
+        }
+
+        function previousCard() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                const question = filteredQuestions[currentQuestion];
+                const originalIndex = questions.indexOf(question);
+                selectedOption = answers[originalIndex];
+                loadQuestion();
+            }
+        }
+
+        loadQuestion();
+    </script>
+</body>
+</html>
